@@ -21,7 +21,7 @@ on:
 
 jobs:
   tests_coverage:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: Test Coverage
     timeout-minutes: 10
     steps:
@@ -52,7 +52,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   tests:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: OTP ${{matrix.otp}} / Elixir ${{matrix.elixir}}
     timeout-minutes: 10
     strategy:
@@ -101,7 +101,7 @@ jobs:
 
   matrix-results:
     if: ${{ always() }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: Tests
     timeout-minutes: 5
     needs:
@@ -111,7 +111,7 @@ jobs:
         run: exit 1
 
   code-quality:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: Code Quality
     timeout-minutes: 15
 
